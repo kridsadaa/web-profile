@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kridsada-bun.com/sitemap-index.xml

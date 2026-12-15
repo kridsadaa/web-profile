@@ -1,0 +1,27 @@
+---
+title: "Vision inspection linked with process data"
+order: 3
+period: "2026 - Present, SNC Serenity"
+summary: "Camera inspection for injection-molded parts, linked with machine data to find which process conditions are related to defects."
+image: "/projects/vision-inspection.webp"
+imageAlt: "Parts on a conveyor under a camera and light, with an edge computer and a reject bin"
+---
+
+## The problem
+
+Finding a defect is useful. Knowing which machine settings tend to come with it is more useful, because the team can act before more bad parts are made.
+
+## What I did
+
+- Developed the camera capture, dataset collection, and YOLO/OpenCV software that classifies defects such as flash, short shot, and sink mark.
+- Combined KEBA injection data for each shot with the camera's OK/NG result to look for related process conditions.
+- Set limits and alerts on machine and process data so the production team can follow up.
+- Kept the software steady at the line: it skips frames that have not changed, runs capture and inference in separate threads, and puts the camera to sleep when the machine is idle.
+
+## Status
+
+Model validation and wider rollout are still in progress. Camera mounting and protection were done together with other engineers. I handled the software and user support.
+
+## Earlier work and teaching
+
+During my co-op I deployed a YOLOv5 defect-detection model on a Jetson Nano and worked on parts counting with IP cameras. I also teach a 3-day Machine Vision course in the BOI STEM++ program, from choosing a camera, lens, and light through to OK/NG inspection.

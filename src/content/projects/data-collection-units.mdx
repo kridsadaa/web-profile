@@ -1,0 +1,27 @@
+---
+title: "Machine data collection units"
+order: 2
+period: "Nov 2023 - May 2025, co-op at SNC group companies"
+summary: "Small panels that read machine signals safely and pass them to the database, assembled and commissioned at the machines."
+image: "/projects/data-collection-units.webp"
+imageAlt: "Four layers: machine signal, optocoupler, Arduino, Raspberry Pi"
+---
+
+## The problem
+
+A machine's running signal is electrical and sits inside its control cabinet. To get it into a database, it has to be isolated, read, and filtered without disturbing the machine.
+
+## How the unit works
+
+1. The status signal comes from the machine's control cabinet.
+2. An optocoupler separates the machine's circuit from the electronics.
+3. An Arduino reads the signal and sends it over USB.
+4. A Raspberry Pi running Node-RED filters the data and writes it to the database.
+
+## What I did
+
+- Assembled control panels for IoT data collection.
+- Installed, commissioned, and troubleshot them on site at production machines.
+- Maintained the collection units and looked after the data coming from them.
+
+I read electrical control and wiring diagrams, and programmed Mitsubishi PLCs and Samkoon HMIs during my studies.

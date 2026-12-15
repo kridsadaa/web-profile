@@ -1,0 +1,29 @@
+---
+title: "From machine signals to OEE"
+order: 1
+period: "2025 - Present, SNC Serenity"
+summary: "Carrying status from around 50 injection machines through PLC, Node-RED, and MES into OEE reports, with production orders from SAP."
+image: "/projects/machine-to-oee.webp"
+imageAlt: "Data path: injection machine, PLC, Node-RED, MES, OEE report"
+---
+
+## The problem
+
+Production needs to know which machines are running, what they are making, and how much time is being lost. That information sits in three places: the machine, SAP, and the operator. The MES has to bring them together.
+
+## What I did
+
+- Rebuilt the core production functions of the MES in about one month. It covers around 50 machines and 10 to 20 users at peak.
+- Maintained the link between the MES and the factory's existing Mitsubishi FX5U PLC, Modbus TCP, and Node-RED setup.
+- Changed machine-status logging from fixed intervals to mainly recording changes. This cut the number of stored records while keeping the history.
+- Built the calculation and reporting of Availability, Performance, and Quality from machine status and production records.
+- Brought in SAP production orders and BOM data through SQL views prepared with IT, and added a raw material check before a job can start.
+- Added label printing at the machines, with a print log and reprint tracking.
+
+## Where my part ended
+
+The PLC, Modbus, and Node-RED infrastructure was already in the factory. I maintained it and connected it to the MES. Production posting to SAP uses a flow that existed before I joined.
+
+## The planning side
+
+The same plant also uses a production planning system I develop. It schedules machines by compatibility, capacity per shift, and holiday calendars, and compares the plan with actual production. Core planning keeps working when MES data is unavailable.

@@ -1,0 +1,22 @@
+---
+title: "Auto Bot: automating programs that have no API"
+order: 5
+period: "2026 - Present, personal open-source project"
+summary: "A Python tool that drives SAP GUI, browsers, and Windows programs by recognizing what is on the screen."
+image: "/projects/auto-bot.webp"
+imageAlt: "Rows from a spreadsheet go through Auto Bot into SAP GUI, and results are written back to the file"
+---
+
+## The problem
+
+Some back-office work means typing the same rows into a program that offers no API. A simple macro breaks as soon as a window moves or the zoom changes.
+
+## How it works
+
+- It finds buttons by image matching and by Windows UI Automation selectors, so a step can still work when the resolution or theme changes.
+- It reads rows from Excel or CSV and writes the results back to the file.
+- Loops, conditions, and variables are built in a visual editor.
+- When a step fails, the run pauses. You can retry, skip, or restart the row instead of starting again.
+- It runs on the local machine only, so no data leaves it.
+
+The code is on [GitHub](https://github.com/kridsadaa/auto-bot) under the MIT license.

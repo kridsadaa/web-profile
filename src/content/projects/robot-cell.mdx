@@ -1,0 +1,27 @@
+---
+title: "Camera-guided robot cell"
+order: 4
+period: "Nov 2022 - May 2023, co-op at SNC Creativity Anthology"
+summary: "A 6-axis ABB robot that picks compressors from pallets using a camera, tuned until it ran without an operator watching it."
+image: "/projects/robot-cell.webp"
+imageAlt: "Six-axis robot picking a compressor from a pallet under a camera, next to a conveyor"
+---
+
+## The problem
+
+Compressors arrive on a pallet, and their positions vary. A camera above the pallet finds each one, and the robot uses that position to pick it up.
+
+## What I did
+
+- Operated and tuned the cell, and fixed small faults.
+- Re-taught robot positions for new compressor models.
+- Worked on it until the cell ran without an operator watching it.
+- Helped roll out more cells, including installation and network testing for the camera data.
+
+## Where my part ended
+
+I did not write the vision program, which runs on HALCON, and I did not design the cell. What I took from it is how a whole cell fits together: the sequence, the handover points, and how a camera coordinate becomes a robot position.
+
+## Another kind of robot
+
+In December 2025 I wrote the robot-side control service for a Pepper greeting robot (Python, NAOqi). It runs speech, animations, and the tablet screen. Speech recognition and language-model replies run on a separate server.
