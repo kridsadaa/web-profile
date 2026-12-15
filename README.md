@@ -10,6 +10,7 @@ Built with Astro and Tailwind CSS, based on the [Starfolio](https://github.com/w
 - `src/content/projects/*.mdx`: project pages
 - `src/data/config.ts`: site URL, SEO, theme colors
 - `public/projects/*.webp`: illustrations (1600 x 900)
+- `public/og/*.jpg`: share images, one per project page (1200 x 630)
 
 ## Run
 

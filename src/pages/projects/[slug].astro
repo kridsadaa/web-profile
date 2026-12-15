@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import { DATA } from "@/data/resume";
+import { PERSON_REF } from "@/data/schema";
 import { mdxComponents } from "@/mdx-components";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -24,25 +25,41 @@ const slug = post.id;
 
 const { Content } = await render(post);
 
-const jsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: title,
-  description: summary,
-  image: `${DATA.url}${image}`,
-  url: `${DATA.url}/projects/${slug}`,
-  author: { "@type": "Person", name: DATA.name },
-}).replace(/</g, "\\u003c");
+const url = `${DATA.url}/projects/${slug}`;
+const ogImage = `/og/${slug}.jpg`;
+
+const jsonLd = {
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: title,
+      description: summary,
+      image: `${DATA.url}${ogImage}`,
+      url,
+      mainEntityOfPage: url,
+      inLanguage: "en",
+      author: PERSON_REF,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: DATA.url },
+        { "@type": "ListItem", position: 2, name: "Projects", item: `${DATA.url}/projects` },
+        { "@type": "ListItem", position: 3, name: title, item: url },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout
   title={title}
   description={summary}
-  image={image}
-  canonicalURL={`${DATA.url}/projects/${slug}`}
+  image={ogImage}
+  ogType="article"
+  jsonLd={jsonLd}
 >
   <section id="project">
-    <script is:inline type="application/ld+json" set:html={jsonLd} />
     <div class="flex justify-start gap-4 items-center">
       <a
         href="/projects"

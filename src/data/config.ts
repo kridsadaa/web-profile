@@ -11,9 +11,10 @@ export const CONFIG = {
   // SEO Settings
   // ---------------------------------------------------------------------------
   seo: {
+    homeTitle: "Kridsada Bunta | Manufacturing Systems Engineer, MES & PLC Integration",
     titleTemplate: "%s | %n", // %s = page title, %n = DATA.name
     twitterCard: "summary_large_image" as const,
-    robots: "index, follow",
+    robots: "index, follow, max-image-preview:large, max-snippet:-1",
   },
 
   // ---------------------------------------------------------------------------

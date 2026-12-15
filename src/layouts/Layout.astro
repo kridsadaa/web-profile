@@ -9,19 +9,27 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  canonicalURL?: string;
+  ogType?: "website" | "article" | "profile";
+  noindex?: boolean;
+  jsonLd?: object;
 }
 
 const {
   title,
   description = DATA.description,
   image,
-  canonicalURL = Astro.url.href,
+  ogType = "website",
+  noindex = false,
+  jsonLd,
 } = Astro.props;
+
+// One address per page: no trailing slash, always the production domain.
+const path = Astro.url.pathname.replace(/\/$/, "");
+const canonicalURL = `${CONFIG.site.url}${path || "/"}`;
 
 const pageTitle = title
   ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", DATA.name)
-  : DATA.name;
+  : CONFIG.seo.homeTitle;
 const ogImage = image
   ? image.startsWith("http")
     ? image
@@ -112,29 +120,35 @@ const { baseFontSize } = CONFIG.typography;
     <!-- Primary meta -->
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
 
     <!-- Robots -->
-    <meta name="robots" content={CONFIG.seo.robots} />
-    <meta
-      name="googlebot"
-      content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
-    />
+    <meta name="robots" content={noindex ? "noindex" : CONFIG.seo.robots} />
 
     <!-- OpenGraph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={DATA.name} />
     <meta property="og:locale" content={CONFIG.site.locale} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content={CONFIG.seo.twitterCard} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({ "@context": "https://schema.org", ...jsonLd }).replace(/</g, "\\u003c")}
+      />
+    )}
   </head>
   <body class="min-h-screen bg-background font-sans antialiased relative">
     <!-- FlickeringGrid header background - matches template exactly -->

@@ -38,7 +38,7 @@ export const DATA = {
   url: "https://kridsada-bun.com",
   headline: "I connect machines, PLCs, cameras, and SAP to the software people use on the shop floor.",
   description:
-    "Manufacturing Systems Engineer in Rayong, Thailand. MES, OEE, factory data, vision inspection, SAP, PLC, and machine integration.",
+    "Kridsada Bunta is a Manufacturing Systems Engineer in Rayong, Thailand, working on MES, OEE, PLC and SAP integration, factory data, and vision inspection.",
   summary:
     "I work on the production systems of an injection-molding plant at SNC Former Group in Rayong, Thailand. That covers the MES, production planning, warehouse management, and process data that operators, planners, and managers use every day.\n\nI usually handle a system from start to finish: collecting requirements from users, building and deploying it, training people, and supporting them after go-live. My background is in mechatronics, so I work at the machine and the control panel as well as in the database.",
   avatarUrl: "/kridsada.webp",

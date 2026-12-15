@@ -1,8 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { PROFILE_SCHEMA } from "@/data/schema";
 import HomePage from "@/components/HomePage";
 ---
 
-<Layout>
+<Layout ogType="profile" jsonLd={PROFILE_SCHEMA}>
   <HomePage client:load />
 </Layout>

@@ -8,6 +8,7 @@ import { CONFIG } from './src/data/config.ts';
 
 export default defineConfig({
   site: CONFIG.site.url,
+  trailingSlash: 'never',
   vite: { plugins: [tailwindcss()] },
   integrations: [react(), mdx(), sitemap()],
 });
